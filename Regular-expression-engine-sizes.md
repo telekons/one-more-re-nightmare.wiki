@@ -7,7 +7,7 @@ What do these tricks get us? Here is a list of some regular expression engines I
 - one-more-re-nightmare (953 LOC, 1.0× size)
   You're looking right at it.
 - CLEX2, Gilbert Baumann's lexer (3.2×10³ LOC, 3.36× size)
-  Currently unpublished, but was the first implementation of the tagged-DFA approach we use. Includes RE vectors for lexing, its own dataflow analysis, clever handling of character sets, and uses the Lisp compiler as a backend.
+  Currently unpublished, but was the first implementation of the tagged-DFA approach we use. Includes RE vectors for lexing as well as boundaries, its own dataflow analysis, clever handling of character sets, and uses the Lisp compiler as a backend.
 - [Redgrep](https://github.com/google/redgrep) (3.7×10³ LOC, 3.90× size)
   Uses plain Brzozowski derivatives and LLVM as a backend.
 - [CL-PPCRE](https://edicl.github.io/cl-ppcre/) (5.8×10³ LOC, 6.0× size)
@@ -19,6 +19,6 @@ What do these tricks get us? Here is a list of some regular expression engines I
 - [PCRE2](http://www.pcre.org/) (70×10³ LOC, 73× size)
   Has its own JIT compiler with several code generators (sljit). Can do DFAs, but obviously only for a subset of Perl "regular" expressions.
 - [Hyperscan](https://github.com/intel/hyperscan) (198×10³ LOC, 198× size)
-  Does some trickery with SIMD apparently, and can take large numbers of REs to match simultaneously, but it's not obvious or documented anywhere (that I can find it) how it runs REs. Oh well. It's huge still.
+  Does some trickery with SIMD apparently, and can take large numbers of REs to match simultaneously, but it's not obvious or documented anywhere (that I can find it) how it runs REs. Oh well. It's huge still. But if you inspect it on a non-Intel processor it looks 3× larger :)
 
 I'm pretty happy with the size. If we add in more tricks, it will obviously get larger, but then we have more tricks too.
