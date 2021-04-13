@@ -19,6 +19,6 @@ What do these tricks get us? Here is a list of some regular expression engines I
 - [PCRE2](http://www.pcre.org/) (70×10³ LOC, 73× size)
   Has its own JIT compiler with several code generators (sljit). Can do DFAs, but obviously only for a subset of Perl "regular" expressions.
 - [Hyperscan](https://github.com/intel/hyperscan) (198×10³ LOC, 198× size)
-  Does some trickery with SIMD apparently, and can take large numbers of REs to match simultaneously, but it's not obvious or documented anywhere (that I can find it) how it runs REs. Oh well. It's huge still. But if you inspect it on a non-Intel processor it looks 3× larger :)
+  Does some trickery with SIMD apparently, and can take large numbers of REs to match simultaneously, but it's not obvious or documented anywhere (that I can find it) how it runs REs. Oh well. It can't do [submatches](https://intel.github.io/hyperscan/dev-reference/compilation.html#pattern-support) at the very least. If you inspect it on a non-Intel processor it looks 3× larger :)
 
 I'm pretty happy with the size. If we add in more tricks, it will obviously get larger, but then we have more tricks too.
