@@ -6,10 +6,10 @@ Search for `sun` in `The earth is captive to the moon, some seek the rising sun,
 
 | function | runtime |
 |:---------|--------:|
-|`one-more-re-nightmare:first-match`|283 ns|
-|ditto, no BMH|401 ns|
+|`one-more-re-nightmare:first-match`|96 ns|
+|ditto, no BMH|197 ns|
 |`cl:search`|797 ns|
-|`cl-ppcre:scan`|1140 ns|
+|`cl-ppcre:scan`|1150 ns|
 
 # Somewhat simplified email address syntax
 
@@ -18,5 +18,5 @@ Search for `[abc]+@[abc]+` (or `(a|b|c)+@(a|b|c)+` in o-m-r-n syntax) in `Date: 
 
 | function | runtime |
 |:---------|--------:|
-|`one-more-re-nightmare:first-match`|274 ns|
-|`cl-ppcre:scan`|823 ns|
+|`one-more-re-nightmare:first-match`|152 ns|
+|`cl-ppcre:scan`|825 ns|
