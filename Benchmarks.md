@@ -6,9 +6,9 @@ Search for `sun` in `The earth is captive to the moon, some seek the rising sun,
 
 | function | runtime |
 |:---------|--------:|
-|`one-more-re-nightmare:first-match`|250 ns|
-|ditto, no BMH|416 ns|
-|`cl:search`|794 ns|
+|`one-more-re-nightmare:first-match`|283 ns|
+|ditto, no BMH|401 ns|
+|`cl:search`|797 ns|
 |`cl-ppcre:scan`|1140 ns|
 
 # Somewhat simplified email address syntax
