@@ -21,7 +21,7 @@ Search for `[abc]+@[abc]+` (or `(a|b|c)+@(a|b|c)+` in o-m-r-n syntax) in `Date: 
 |`one-more-re-nightmare:first-match`|140 ns|
 |`cl-ppcre:scan`|927 ns|
 
-## With matching
+## With submatching
 
 Search for `([abc]+)@([abc]+)` (or `«(a|b|c)+»@«(a|b|c)+»` in o-m-r-n syntax) in `Date: Fri, 9 April 2021 From: <aaa@bbb>`
 
