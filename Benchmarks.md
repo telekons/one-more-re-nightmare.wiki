@@ -18,5 +18,5 @@ Search for `[abc]+@[abc]+` (or `(a|b|c)+@(a|b|c)+` in o-m-r-n syntax) in `Date: 
 
 | function | runtime |
 |:---------|--------:|
-|`one-more-re-nightmare:first-match`|152 ns|
-|`cl-ppcre:scan`|825 ns|
+|`one-more-re-nightmare:first-match`|140 ns|
+|`cl-ppcre:scan`|927 ns|
