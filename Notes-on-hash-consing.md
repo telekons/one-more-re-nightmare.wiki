@@ -47,4 +47,15 @@ ONE-MORE-RE-NIGHTMARE> (the-cost-of-nothing:bench
 39.75 milliseconds
 ```
 
+After consulting with [clim.flamegraph](https://github.com/scymtym/clim.flamegraph), the tag functions are quite hot, and they can be cached in the object to avoid a hash table lookup too:
+
+```
+ONE-MORE-RE-NIGHTMARE> (the-cost-of-nothing:bench
+                        (with-hash-consing-tables ()
+                          (make-dfa-from-expression
+                           (make-search-machine
+                            (parse-regular-expression "Bombers fly at zero feet.")))))
+18.89 milliseconds
+```
+
 But at the end of the day, we intend to use Boyer-Moore-Horspool or a SIMD searching algorithm so a DFA for such a long string would never be constructed. It is still a simple example of the lousiness of how we hash cons.
