@@ -1,4 +1,4 @@
-The current hash consing implementation sucks. It's slow.
+The old hash consing implementation sucked. It was slow. Here are the notes I took on the day that I made it go fast.
 
 ```lisp
 ONE-MORE-RE-NIGHTMARE> (the-cost-of-nothing:bench
