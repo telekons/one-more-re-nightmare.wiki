@@ -33,7 +33,7 @@ ONE-MORE-RE-NIGHTMARE> (the-cost-of-nothing:bench
                           (make-dfa-from-expression
                            (make-search-machine
                             (parse-regular-expression "Bombers fly at zero feet.")))))
-29.63 milliseconds
+107.32 milliseconds
 ```
 
-Better, I suppose.
+Better I suppose.
