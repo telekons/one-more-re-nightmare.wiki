@@ -36,4 +36,15 @@ ONE-MORE-RE-NIGHTMARE> (the-cost-of-nothing:bench
 107.32 milliseconds
 ```
 
-Better I suppose.
+Better I suppose. After hash consing `derivative` and `nullable` and friends, I'd call it bearable:
+
+```
+ONE-MORE-RE-NIGHTMARE> (the-cost-of-nothing:bench
+                        (with-hash-consing-tables ()
+                          (make-dfa-from-expression
+                           (make-search-machine
+                            (parse-regular-expression "Bombers fly at zero feet.")))))
+39.75 milliseconds
+```
+
+But at the end of the day, we intend to use Boyer-Moore-Horspool or a SIMD searching algorithm so a DFA for such a long string would never be constructed. It is still a simple example of the lousiness of how we hash cons.
