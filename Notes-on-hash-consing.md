@@ -58,4 +58,26 @@ ONE-MORE-RE-NIGHTMARE> (the-cost-of-nothing:bench
 18.89 milliseconds
 ```
 
+Then, after noticing with the encapsulating `sb-profile` profiler that we call `derivative` and `nullable` a lot of times, I wondered if the derivative classes were being computed right. Checking how we handle `join`s....
+
+```lisp
+       (if (nullable r)
+           (merge-sets (derivative-classes r)
+                       (derivative-classes s))
+           (derivative-classes r)))
+```
+
+No, `nullable` returns a RE and not a Boolean now. Dammit. Fix that...
+
+```
+ONE-MORE-RE-NIGHTMARE> (the-cost-of-nothing:bench
+                        (with-hash-consing-tables ()
+                          (make-dfa-from-expression
+                           (make-search-machine
+                            (parse-regular-expression "Bombers fly at zero feet.")))))
+3.93 milliseconds
+```
+
+The moral of the story: algorithms are everything usually. At least everything else is really fast now!
+
 But at the end of the day, we intend to use Boyer-Moore-Horspool or a SIMD searching algorithm so a DFA for such a long string would never be constructed. It is still a simple example of the lousiness of how we hash cons.
