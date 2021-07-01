@@ -1,0 +1,18 @@
+The current hash consing implementation sucks. It's slow.
+
+```lisp
+ONE-MORE-RE-NIGHTMARE> (the-cost-of-nothing:bench
+                        (make-dfa-from-expression
+                         (make-search-machine
+                          (parse-regular-expression "Bombers fly at zero feet."))))
+138.52 milliseconds
+```
+
+Looking through `type.lisp`, which miraculously is about a year old, and profiling information, we note:
+
+- We look up weak tables for each RE type in another table, which is unnecessary.
+- Weak tables on SBCL require locking which is also slow.
+
+My first idea is to remove the first indirection, putting each table in a variable rather than this two-layer mess.
+
+Then it might be a good idea to replace weak tables with non-weak tables with dynamic extent. Such tables would not leak too much memory as intermediate data from a compilation is un-rooted after compilation. Locks are also unnecessary as each compilation can be done with separate tables.
