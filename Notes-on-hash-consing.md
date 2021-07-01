@@ -15,4 +15,14 @@ Looking through `type.lisp`, which miraculously is about a year old, and profili
 
 My first idea is to remove the first indirection, putting each table in a variable rather than this two-layer mess.
 
+```
+ONE-MORE-RE-NIGHTMARE> (the-cost-of-nothing:bench
+                        (make-dfa-from-expression
+                         (make-search-machine
+                          (parse-regular-expression "Bombers fly at zero feet."))))
+130.11 milliseconds
+```
+
+Okay, an improvement, sure, but not amazing.
+
 Then it might be a good idea to replace weak tables with non-weak tables with dynamic extent. Such tables would not leak too much memory as intermediate data from a compilation is un-rooted after compilation. Locks are also unnecessary as each compilation can be done with separate tables.
