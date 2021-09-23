@@ -8,7 +8,7 @@ Search for `sun` in `The earth is captive to the moon, some seek the rising sun,
 |:---------|--------:|
 |`one-more-re-nightmare:first-match`|87 ns|
 |ditto, no BMH|212 ns|
-|new compiler, no BMH|296ns|
+|new compiler, no BMH|296 ns|
 |`cl:search`|797 ns|
 |`cl-ppcre:scan`|1150 ns|
 
