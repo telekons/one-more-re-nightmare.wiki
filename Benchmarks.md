@@ -1,4 +1,4 @@
-These tests were run on SBCL 2.1.1 unless stated otherwise. We used [the-cost-of-nothing](https://github.com/marcoheisig/the-cost-of-nothing) to benchmark.
+These tests were run on SBCL 2.1.1, except for the new compiler benchmarked on SBCL 2.1.7. We used [the-cost-of-nothing](https://github.com/marcoheisig/the-cost-of-nothing) to benchmark.
 
 # Plain substring search
 
@@ -8,6 +8,7 @@ Search for `sun` in `The earth is captive to the moon, some seek the rising sun,
 |:---------|--------:|
 |`one-more-re-nightmare:first-match`|87 ns|
 |ditto, no BMH|212 ns|
+|new compiler, no BMH|296ns|
 |`cl:search`|797 ns|
 |`cl-ppcre:scan`|1150 ns|
 
@@ -18,6 +19,7 @@ Search for `[abc]+@[abc]+` (or `(a|b|c)+@(a|b|c)+` in o-m-r-n syntax) in `Date: 
 
 | function | runtime |
 |:---------|--------:|
+|new o-m-r-n compiler|92 ns|
 |`one-more-re-nightmare:first-match`|140 ns|
 |`cl-ppcre:scan`|927 ns|
 
@@ -28,5 +30,6 @@ Search for `([abc]+)@([abc]+)` (or `«(a|b|c)+»@«(a|b|c)+»` in o-m-r-n syntax
 
 | function | runtime | slowdown
 |:---------|--------:|---------:|
+|new o-m-r-n compiler|99ns||1.08×|
 |`one-more-re-nightmare:first-match`|183 ns|1.31×|
 |`cl-ppcre:scan`|1250 ns|1.35×|
