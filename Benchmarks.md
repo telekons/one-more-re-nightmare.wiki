@@ -30,6 +30,6 @@ Search for `([abc]+)@([abc]+)` (or `«(a|b|c)+»@«(a|b|c)+»` in o-m-r-n syntax
 
 | function | runtime | slowdown
 |:---------|--------:|---------:|
-|new o-m-r-n compiler|99ns|1.08×|
+|new o-m-r-n compiler|99 ns|1.08×|
 |`one-more-re-nightmare:first-match`|183 ns|1.31×|
 |`cl-ppcre:scan`|1250 ns|1.35×|
