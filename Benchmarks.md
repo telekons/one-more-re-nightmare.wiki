@@ -6,9 +6,7 @@ Search for `sun` in `The earth is captive to the moon, some seek the rising sun,
 
 | function | runtime |
 |:---------|--------:|
-|`one-more-re-nightmare:first-match`|87 ns|
-|ditto, no BMH|212 ns|
-|new compiler, no BMH|217 ns|
+|`one-more-re-nightmare:first-match`|97 ns|
 |`cl:search`|797 ns|
 |`cl-ppcre:scan`|1150 ns|
 
@@ -19,8 +17,7 @@ Search for `[abc]+@[abc]+` (or `(a|b|c)+@(a|b|c)+` in o-m-r-n syntax) in `Date: 
 
 | function | runtime |
 |:---------|--------:|
-|new o-m-r-n compiler|64 ns|
-|`one-more-re-nightmare:first-match`|140 ns|
+|`one-more-re-nightmare:first-match`|98 ns|
 |`cl-ppcre:scan`|927 ns|
 
 ## With submatching
@@ -30,6 +27,5 @@ Search for `([abc]+)@([abc]+)` (or `«(a|b|c)+»@«(a|b|c)+»` in o-m-r-n syntax
 
 | function | runtime | slowdown
 |:---------|--------:|---------:|
-|new o-m-r-n compiler|64 ns|1.00×|
-|`one-more-re-nightmare:first-match`|183 ns|1.31×|
+|`one-more-re-nightmare:first-match`|102 ns|1.04×|
 |`cl-ppcre:scan`|1250 ns|1.35×|
