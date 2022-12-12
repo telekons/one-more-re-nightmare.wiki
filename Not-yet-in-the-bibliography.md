@@ -1,0 +1,2 @@
+- [Hyperscan: A Fast Multi-pattern Regex Matcher for Modern CPUs](https://www.usenix.org/system/files/nsdi19-wang-xiang.pdf) Loadsa matching algorithms. Many SIMD, many effective filters.
+- [Regex Matching with Counting-Set Automata](https://www.microsoft.com/en-us/research/uploads/prod/2020/09/MSR-TR-2020-31.pdf) How to save many states compiling `R{m,n}` with an extension to partial derivatives.
