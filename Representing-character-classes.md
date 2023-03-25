@@ -26,7 +26,7 @@ So the classes I can't represent as nice isums are alpha, digit, lower, and uppe
 
 # csums
 
-csums (character sums) are of the form $(c_1 \cap [0, e_1)) \cup \ldots \cup (c_n \cap [s_n, \text{char-code-limit}))$, with all $c$ being elements of $\mathbb{P}(\mathbb{P}(\text{classes}))$, i.e. sets of accepted character classes. There are $2^(2^4) = 65536$ such sets, which will most likely fit in a fixnum.
+csums (character sums) are of the form $(c_1 \cap [0, e_1)) \cup \ldots \cup (c_n \cap [s_n, \text{char-code-limit}))$, with all $c$ being elements of $\mathbb{P}(\mathbb{P}(\text{classes}))$, i.e. sets of accepted character classes. There are $2^{2^4} = 65536$ such sets, which will most likely fit in a fixnum.
 
 There are no explicit complements like with isums, but twiddling the class set allows for complements. For example, $\\{\\} \cap [0, \text{char-code-limit})$ is the empty set, and $\\{\text{a},\text{d},\text{l},\text{u}\\} \cap [0, \text{char-code-limit})$ the universal set. All set operations only require doing the related bit operations on class sets.
 
