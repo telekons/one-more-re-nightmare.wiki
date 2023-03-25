@@ -6,7 +6,7 @@ isums (integer sums, in `DFA-construction/sets.lisp`) are of the forms $[s_1, e_
 
 Here are the POSIX character classes, and some definitions:
 
-alnum: alpha ∪ digit
+alnum: alpha ∪ digit    
 alpha: alpha    
 blank: {Space, Tab} *    
 cntrl: [0, 32) ∪ {127}    
